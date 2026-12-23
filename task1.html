@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Interaction</title>
+    <link rel="stylesheet" href="task1.css" />
+    <script src="task1.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Wireless Headphones</h1>
+
+        <div>
+          <img
+            id="main-image"
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+            alt="Wireless Headphones"
+            width="300"
+          />
+        </div>
+
+        <div id="gallery">
+          <button data-image-index="0">Image 1</button>
+          <button data-image-index="1">Image 2</button>
+          <button data-image-index="2">Image 3</button>
+        </div>
+
+        <p>Likes: <span id="likes-count">0</span></p>
+
+        <button id="like-btn">Like</button>
+        <button id="reset-btn">Reset</button>
+
+        <button id="favorite-btn">Add to Favorites</button>
+      </section>
+
+      <section>
+        <h2>Products</h2>
+
+        <p>Cart Items: <span id="cart-count">0</span></p>
+
+        <input type="text" id="search-input" placeholder="Search products..." />
+
+        <p id="search-preview"></p>
+        <p id="search-status"></p>
+
+        <ul id="product-list"></ul>
+      </section>
+
+      <section>
+        <h2>Product Inquiry</h2>
+
+        <form id="inquiry-form">
+          <div>
+            <label for="customer-name">Name</label>
+            <input type="text" id="customer-name" name="name" />
+          </div>
+
+          <div>
+            <label for="customer-email">Email</label>
+            <input type="email" id="customer-email" name="email" />
+          </div>
+
+          <div>
+            <label for="customer-message">Message</label>
+            <textarea id="customer-message" name="message"></textarea>
+          </div>
+
+          <button type="submit">Send Inquiry</button>
+        </form>
+
+        <p id="confirmation"></p>
+      </section>
+
+      <footer>
+        <p id="viewport-size"></p>
+      </footer>
+
+      <!-- 
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+        "https://images.unsplash.com/photo-1506157786151-b8491531f063",
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30"
+      -->
+    </main>
+  </body>
+</html>

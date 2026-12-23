@@ -1,0 +1,254 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f4f6fb;
+  color: #1e293b;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+}
+
+section {
+  background: #ffffff;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid #edf0f5;
+}
+
+h1,
+h2 {
+  color: #172554;
+  margin-bottom: 22px;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+section > div:has(#main-image) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8fafc;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+#main-image {
+  width: 100%;
+  max-width: 350px;
+  height: 280px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+#main-image:hover {
+  transform: scale(1.05);
+}
+
+#gallery {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+#gallery button {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+button {
+  border: none;
+  outline: none;
+  padding: 11px 22px;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: #3730a3;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#like-btn {
+  background: #16a34a;
+}
+
+#like-btn:hover {
+  background: #15803d;
+}
+
+#reset-btn {
+  background: #64748b;
+}
+
+#reset-btn:hover {
+  background: #475569;
+}
+
+#favorite-btn {
+  background: #e11d48;
+}
+
+#favorite-btn:hover {
+  background: #be123c;
+}
+
+p {
+  margin-bottom: 15px;
+}
+
+#likes-count,
+#cart-count {
+  color: #4f46e5;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+  margin-top: 8px;
+  border: 1px solid #dbe1eb;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+#search-input {
+  margin-bottom: 15px;
+}
+
+#product-list {
+  list-style: none;
+  margin-top: 20px;
+}
+
+#product-list li {
+  padding: 15px 18px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+#product-list li:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  transform: translateX(4px);
+}
+
+#inquiry-form > div {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#inquiry-form button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+#search-preview,
+#search-status,
+#confirmation {
+  color: #64748b;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  section {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  #main-image {
+    height: 220px;
+  }
+
+  #gallery {
+    gap: 8px;
+  }
+
+  #gallery button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  section > button {
+    margin-bottom: 8px;
+  }
+}

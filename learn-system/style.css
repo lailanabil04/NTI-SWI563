@@ -3,196 +3,155 @@
 }
 
 body {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+        "header"
+        "side"
+        "main"
+        "footer";
+
+    gap: 1rem;
     margin: 0;
-    padding: 18px 25px;
-    font-family: "Times New Roman", serif;
-    color: #111;
+    padding: 1rem 1.5rem;
+    line-height: 1.6;
 }
 
 
-/* HEADER */
+/* =================================
+   HEADER
+================================= */
 
-.header {
-    border: 1px solid #ccc;
-    padding: 20px 16px;
+header {
+    grid-area: header;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.header h1 {
+header h1 {
     margin: 0;
-    font-size: 32px;
-}
-
-.navigation {
-    display: flex;
-    gap: 32px;
-}
-
-.navigation a {
-    color: navy;
-    font-size: 16px;
 }
 
 
-/* TOPICS SECTION */
+/* =================================
+   GRID AREAS
+================================= */
 
-.topics {
-    border: 1px solid #ccc;
-    padding: 20px 16px;
-    margin-top: 16px;
+aside {
+    grid-area: side;
 }
 
-.topics h2 {
-    margin-bottom: 24px;
+main {
+    grid-area: main;
 }
 
-.topic-list {
-    display: flex;
-    gap: 8px;
-}
-
-.topic-list button {
-    background-color: white;
-    border: 1px solid #487fa5;
-    padding: 9px 15px;
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-
-/* MAIN CONTENT */
-
-.main-content {
-    display: grid;
-    grid-template-columns: 185px 1fr;
-    gap: 14px;
-    margin-top: 16px;
-}
-
-
-/* SIDEBAR */
-
-.sidebar {
-    border: 1px solid #ccc;
-    padding: 20px 14px;
-}
-
-.sidebar h2 {
-    font-size: 21px;
-}
-
-.sidebar ul {
-    list-style: none;
-    padding: 0;
-}
-
-.sidebar li {
-    margin-bottom: 8px;
-}
-
-
-/* COURSES SECTION */
-
-.courses {
-    border: 1px solid #ccc;
-    padding: 20px 14px;
-}
-
-.courses h2 {
-    font-size: 21px;
-    margin-top: 14px;
-    margin-bottom: 20px;
-}
-
-
-/* COURSE GRID */
-
-.course-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 12px;
-}
-
-
-/* COURSE CARDS */
-
-.course-card {
-    border: 2px solid #487fa5;
-    background-color: #e7e6f8;
-    padding: 14px;
-    min-height: 122px;
-}
-
-.course-card h3 {
-    font-size: 16px;
-}
-
-.course-card p {
-    font-size: 14px;
-}
-
-.course-card.featured {
-    background-color: #4b85ad;
-    color: white;
-}
-
-
-/* FOOTER */
-
-.footer {
-    border: 1px solid #ccc;
-    margin-top: 16px;
-    padding: 12px;
+footer {
+    grid-area: footer;
     text-align: center;
 }
 
 
-/* RESPONSIVE DESIGN */
+/* =================================
+   BORDERS AND PADDING
+================================= */
 
-@media (max-width: 900px) {
-
-    .topics {
-        display: none;
-    }
-
-    .main-content {
-        grid-template-columns: 185px 1fr;
-    }
-
+header,
+aside,
+main,
+footer {
+    border: 1px solid lightgray;
+    padding: 1rem;
 }
 
 
-@media (max-width: 600px) {
+/* =================================
+   NAVIGATION
+================================= */
+
+nav ul {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+}
+
+
+/* =================================
+   TOPICS - DESKTOP
+================================= */
+
+aside ul {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside li {
+    border: 1px solid steelblue;
+    padding: 0.5rem 0.75rem;
+}
+
+
+/* =================================
+   COURSES - DESKTOP
+================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.card {
+    background-color: lavender;
+    border: 2px solid steelblue;
+    padding: 1rem;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN - 900px OR LESS
+================================= */
+
+@media (max-width: 900px) {
 
     body {
-        padding: 12px;
+        grid-template-columns: 220px 1fr;
+
+        grid-template-areas:
+            "header header"
+            "side   main"
+            "footer footer";
     }
 
-    .header {
+    /* Topics become vertical */
+
+    aside ul {
         flex-direction: column;
-        gap: 18px;
     }
 
-    .navigation {
-        gap: 16px;
-        flex-wrap: wrap;
-        justify-content: center;
+    aside li {
+        border: none;
+        padding: 0;
     }
 
-    .main-content {
-        grid-template-columns: 1fr;
-    }
+    /* Courses become two columns */
 
-    .sidebar {
-        display: none;
-    }
-
-    .course-grid {
-        grid-template-columns: 1fr;
+    .cards {
+        grid-template-columns: 2fr 1fr;
     }
 
 }
